@@ -1,0 +1,666 @@
+{
+  "metadata": {
+    "incident_id": "INC-2026-STS-0800Z",
+    "vessel_name": "NORDIC_STAR",
+    "mmsi": "219028000",
+    "title": "STS Transfer Replay",
+    "description": "Replay reconstructs the operator view using ingested_at cutoffs only. The map, alert rail, and evidence tree expose exactly what SENTINEL had available at each hour without hindsight backfill.",
+    "timezone": "UTC",
+    "start_time": "2026-04-15T08:00:00Z",
+    "end_time": "2026-04-15T12:00:00Z",
+    "duration_minutes": 240,
+    "events": [
+      {
+        "t": 0,
+        "type": "nominal",
+        "label": "08:00Z baseline established. Only validated AIS telemetry for NORDIC_STAR is available.",
+        "timestamp": "2026-04-15T08:00:00Z",
+        "mmsi": "219028000"
+      },
+      {
+        "t": 60,
+        "type": "nominal",
+        "label": "09:00Z update confirms continuous AIS track for NORDIC_STAR.",
+        "timestamp": "2026-04-15T09:00:00Z",
+        "mmsi": "219028000"
+      },
+      {
+        "t": 120,
+        "type": "ais_gap",
+        "label": "10:00Z gap alert opens after AIS continuity breaks. Replay shows only the last ingested validated fix.",
+        "timestamp": "2026-04-15T10:00:00Z",
+        "mmsi": "219028000",
+        "alert_id": "alrt_gap_441"
+      },
+      {
+        "t": 180,
+        "type": "sar_contact",
+        "label": "11:00Z SAR imagery adds a previously unseen nearby target. The STS payload becomes available at this ingest cutoff.",
+        "timestamp": "2026-04-15T11:00:00Z",
+        "mmsi": "219028000",
+        "alert_id": "alrt_99823"
+      },
+      {
+        "t": 180,
+        "type": "ship_to_ship",
+        "label": "11:00Z deterministic rendezvous rule fires from fused tracks and SAR contact geometry.",
+        "timestamp": "2026-04-15T11:00:00Z",
+        "mmsi": "219028000",
+        "alert_id": "alrt_99823"
+      },
+      {
+        "t": 240,
+        "type": "analyst_note",
+        "label": "12:00Z replay still excludes a late AIS ping observed earlier because its ingested_at is 12:05Z.",
+        "timestamp": "2026-04-15T12:00:00Z",
+        "mmsi": "219028000"
+      }
+    ],
+    "replay_query": "SELECT geom, source_state FROM truth.observations WHERE ingested_at <= '2026-04-15 11:00:00+00';"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "timestamp": "2026-04-15T08:00:00Z",
+      "ingested_cutoff": "2026-04-15T08:00:00Z",
+      "vessels": [
+        {
+          "mmsi": "219028000",
+          "name": "NORDIC_STAR",
+          "vesselType": "tanker",
+          "flag": "DK",
+          "longitude": 57.22,
+          "latitude": 24.88,
+          "course": 214,
+          "heading": 212,
+          "speed": 12.1,
+          "destination": "OPEN OCEAN",
+          "aisStatus": "active",
+          "source_state": "validated",
+          "anomalyScore": 12,
+          "threatScore": 10
+        },
+        {
+          "mmsi": "563019210",
+          "name": "CASPIAN_MERCHANT",
+          "vesselType": "cargo",
+          "flag": "SG",
+          "longitude": 57.65,
+          "latitude": 25.12,
+          "course": 178,
+          "heading": 176,
+          "speed": 10.4,
+          "destination": "MUSCAT",
+          "aisStatus": "active",
+          "source_state": "validated",
+          "anomalyScore": 4,
+          "threatScore": 3
+        }
+      ],
+      "active_alerts": [],
+      "log": [
+        {
+          "id": "log-0800-1",
+          "level": "nominal",
+          "message": "Nominal watch state. Only validated AIS track data is visible at this cutoff."
+        }
+      ],
+      "data_gaps": []
+    },
+    {
+      "t": 60,
+      "timestamp": "2026-04-15T09:00:00Z",
+      "ingested_cutoff": "2026-04-15T09:00:00Z",
+      "vessels": [
+        {
+          "mmsi": "219028000",
+          "name": "NORDIC_STAR",
+          "vesselType": "tanker",
+          "flag": "DK",
+          "longitude": 57.05,
+          "latitude": 24.75,
+          "course": 218,
+          "heading": 216,
+          "speed": 11.5,
+          "destination": "OPEN OCEAN",
+          "aisStatus": "active",
+          "source_state": "validated",
+          "anomalyScore": 18,
+          "threatScore": 14
+        },
+        {
+          "mmsi": "563019210",
+          "name": "CASPIAN_MERCHANT",
+          "vesselType": "cargo",
+          "flag": "SG",
+          "longitude": 57.51,
+          "latitude": 25.01,
+          "course": 181,
+          "heading": 179,
+          "speed": 10,
+          "destination": "MUSCAT",
+          "aisStatus": "active",
+          "source_state": "validated",
+          "anomalyScore": 4,
+          "threatScore": 3
+        }
+      ],
+      "active_alerts": [],
+      "log": [
+        {
+          "id": "log-0900-1",
+          "level": "nominal",
+          "message": "Nominal watch state. NORDIC_STAR remains on a validated AIS track."
+        }
+      ],
+      "data_gaps": []
+    },
+    {
+      "t": 120,
+      "timestamp": "2026-04-15T10:00:00Z",
+      "ingested_cutoff": "2026-04-15T10:00:00Z",
+      "vessels": [
+        {
+          "mmsi": "219028000",
+          "name": "NORDIC_STAR",
+          "vesselType": "tanker",
+          "flag": "DK",
+          "longitude": 56.82,
+          "latitude": 24.58,
+          "course": 0,
+          "heading": 0,
+          "speed": 0.5,
+          "destination": "OPEN OCEAN",
+          "aisStatus": "unknown",
+          "source_state": "unavailable",
+          "anomalyScore": 71,
+          "threatScore": 68
+        }
+      ],
+      "active_alerts": [
+        {
+          "id": "alrt_gap_441",
+          "alert_id": "alrt_gap_441",
+          "vesselMmsi": "219028000",
+          "vesselName": "NORDIC_STAR",
+          "category": "DARK_VESSEL",
+          "severity": "HIGH",
+          "message": "AIS gap detected for NORDIC_STAR. Replay preserves only the last validated fix.",
+          "timestamp": 1776247200000,
+          "read": false,
+          "threatScoreAtTime": 68,
+          "location": [56.82, 24.58],
+          "triage_payload": {
+            "alert_id": "alrt_gap_441",
+            "status": "OPEN",
+            "priority": 74,
+            "deterministic_finding": {
+              "type": "AIS_GAP_DETECTED",
+              "rule_triggered": "AIS_Gap_v2.1",
+              "timestamp": "2026-04-15T10:00:00Z"
+            },
+            "intel_brief": "NORDIC_STAR stopped transmitting validated AIS updates at 10:00Z [art_gap_monitor_1]. The last validated observation remained at 24.580N, 56.820E [obs_883].",
+            "evidence_tree": {
+              "art_gap_monitor_1": {
+                "artifact_id": "art_gap_monitor_1",
+                "type": "rule_execution",
+                "label": "AIS gap monitor execution",
+                "source_state": "validated",
+                "details": "Gap exceeded the configured continuity threshold while outside any approved anchorage.",
+                "derived_from": ["obs_883", "src_status_ais_10"],
+                "observed_at": "2026-04-15T10:00:00Z",
+                "ingested_at": "2026-04-15T10:00:00Z",
+                "coordinates": [56.82, 24.58]
+              },
+              "obs_883": {
+                "artifact_id": "obs_883",
+                "type": "normalized_observation",
+                "label": "Last validated AIS observation for NORDIC_STAR",
+                "source_state": "validated",
+                "sensor": "Spire_AIS",
+                "raw_payload_hash": "a8f9c2b3",
+                "raw_payload_hex": "7e 21 90 28 00 00 24 58 56 82 05 00 01",
+                "observed_at": "2026-04-15T09:57:12Z",
+                "ingested_at": "2026-04-15T09:57:14Z",
+                "coordinates": [56.82, 24.58]
+              },
+              "src_status_ais_10": {
+                "artifact_id": "src_status_ais_10",
+                "type": "source_status",
+                "label": "AIS continuity monitor state",
+                "source_state": "degraded",
+                "details": "No additional validated AIS observations ingested before the 10:00Z replay cutoff.",
+                "observed_at": "2026-04-15T10:00:00Z",
+                "ingested_at": "2026-04-15T10:00:00Z",
+                "coordinates": [56.82, 24.58]
+              }
+            }
+          }
+        }
+      ],
+      "log": [
+        {
+          "id": "log-1000-1",
+          "level": "warning",
+          "message": "AIS gap detected. The operator view shows a degraded contact instead of interpolated movement.",
+          "artifact_ids": ["art_gap_monitor_1", "obs_883"]
+        }
+      ],
+      "data_gaps": [
+        {
+          "id": "gap-1000-a",
+          "label": "Validated AIS continuity unavailable after 09:57Z.",
+          "source_state": "unavailable",
+          "vessel_mmsi": "219028000",
+          "coordinates": [56.82, 24.58]
+        }
+      ]
+    },
+    {
+      "t": 180,
+      "timestamp": "2026-04-15T11:00:00Z",
+      "ingested_cutoff": "2026-04-15T11:00:00Z",
+      "vessels": [
+        {
+          "mmsi": "219028000",
+          "name": "NORDIC_STAR",
+          "vesselType": "tanker",
+          "flag": "DK",
+          "longitude": 56.6,
+          "latitude": 24.4,
+          "course": 0,
+          "heading": 0,
+          "speed": 0.5,
+          "destination": "OPEN OCEAN",
+          "aisStatus": "unknown",
+          "source_state": "unavailable",
+          "anomalyScore": 89,
+          "threatScore": 92
+        },
+        {
+          "mmsi": "000000000",
+          "name": "DARK_TARGET",
+          "vesselType": "other",
+          "flag": "UN",
+          "longitude": 56.61,
+          "latitude": 24.401,
+          "course": 0,
+          "heading": 0,
+          "speed": 0.4,
+          "destination": "UNKNOWN",
+          "aisStatus": "dark",
+          "source_state": "degraded",
+          "anomalyScore": 91,
+          "threatScore": 95
+        }
+      ],
+      "active_alerts": [
+        {
+          "id": "alrt_99823",
+          "alert_id": "alrt_99823",
+          "vesselMmsi": "219028000",
+          "vesselName": "NORDIC_STAR",
+          "category": "ANOMALY",
+          "severity": "CRITICAL",
+          "message": "Suspected STS transfer opened from deterministic rendezvous evidence and SAR contact geometry.",
+          "timestamp": 1776250800000,
+          "read": false,
+          "threatScoreAtTime": 95,
+          "location": [56.605, 24.4005],
+          "triage_payload": {
+            "alert_id": "alrt_99823",
+            "status": "OPEN",
+            "priority": 95,
+            "deterministic_finding": {
+              "type": "STS_TRANSFER_SUSPECTED",
+              "rule_triggered": "STS_Rendezvous_v2.1",
+              "timestamp": "2026-04-15T11:00:00Z"
+            },
+            "intel_brief": "A suspected STS transfer occurred involving NORDIC_STAR [art_track_v1] and an unidentified dark target [art_track_v2]. The vessels remained within 50 meters for 142 minutes [art_rule_exec_1]. The secondary contact was detected via SAR imagery only [obs_sar_221].",
+            "evidence_tree": {
+              "art_track_v1": {
+                "artifact_id": "art_track_v1",
+                "type": "fused_track",
+                "label": "Fused track for NORDIC_STAR",
+                "source_state": "validated",
+                "vessel_name": "NORDIC_STAR",
+                "details": "Fused AIS track segment ending at the last validated position before the gap.",
+                "derived_from": ["obs_882", "obs_883"],
+                "observed_at": "2026-04-15T09:57:12Z",
+                "ingested_at": "2026-04-15T09:57:14Z",
+                "coordinates": [56.82, 24.58],
+                "track": [
+                  [57.22, 24.88],
+                  [57.05, 24.75],
+                  [56.82, 24.58]
+                ]
+              },
+              "art_track_v2": {
+                "artifact_id": "art_track_v2",
+                "type": "fused_track",
+                "label": "SAR-derived track for dark target",
+                "source_state": "validated",
+                "vessel_name": "DARK_TARGET",
+                "details": "Dark contact created from SAR imagery without any supporting AIS transmission.",
+                "derived_from": ["obs_sar_221"],
+                "observed_at": "2026-04-15T10:58:00Z",
+                "ingested_at": "2026-04-15T11:00:00Z",
+                "coordinates": [56.61, 24.401],
+                "track": [
+                  [56.62, 24.404],
+                  [56.615, 24.402],
+                  [56.61, 24.401]
+                ]
+              },
+              "art_rule_exec_1": {
+                "artifact_id": "art_rule_exec_1",
+                "type": "rule_execution",
+                "label": "STS rendezvous execution record",
+                "source_state": "validated",
+                "details": "Distance maintained below 50 meters for 142 minutes outside any approved STS zone.",
+                "derived_from": ["art_track_v1", "art_track_v2", "obs_sar_221"],
+                "observed_at": "2026-04-15T11:00:00Z",
+                "ingested_at": "2026-04-15T11:00:00Z",
+                "coordinates": [56.605, 24.4005]
+              },
+              "obs_882": {
+                "artifact_id": "obs_882",
+                "type": "normalized_observation",
+                "label": "AIS observation for NORDIC_STAR",
+                "source_state": "validated",
+                "sensor": "Spire_AIS",
+                "raw_payload_hash": "97ff10aa",
+                "raw_payload_hex": "7e 21 90 28 00 00 24 75 57 05 0b 20 01",
+                "observed_at": "2026-04-15T09:00:06Z",
+                "ingested_at": "2026-04-15T09:00:08Z",
+                "coordinates": [57.05, 24.75]
+              },
+              "obs_883": {
+                "artifact_id": "obs_883",
+                "type": "normalized_observation",
+                "label": "Last validated AIS observation for NORDIC_STAR",
+                "source_state": "validated",
+                "sensor": "Spire_AIS",
+                "raw_payload_hash": "a8f9c2b3",
+                "raw_payload_hex": "7e 21 90 28 00 00 24 58 56 82 05 00 01",
+                "observed_at": "2026-04-15T09:57:12Z",
+                "ingested_at": "2026-04-15T09:57:14Z",
+                "coordinates": [56.82, 24.58]
+              },
+              "obs_sar_221": {
+                "artifact_id": "obs_sar_221",
+                "type": "normalized_observation",
+                "label": "SAR contact for unidentified dark target",
+                "source_state": "validated",
+                "sensor": "ICEYE_SAR",
+                "raw_payload_hash": "de45aa91",
+                "raw_payload_hex": "53 41 52 5f 46 52 41 4d 45 3a 5b 56 31 3d 35 36 2e 36 31 2c 32 34 2e 34 30 31 5d",
+                "observed_at": "2026-04-15T10:58:00Z",
+                "ingested_at": "2026-04-15T11:00:00Z",
+                "coordinates": [56.61, 24.401]
+              }
+            }
+          }
+        },
+        {
+          "id": "alrt_gap_441",
+          "alert_id": "alrt_gap_441",
+          "vesselMmsi": "219028000",
+          "vesselName": "NORDIC_STAR",
+          "category": "DARK_VESSEL",
+          "severity": "HIGH",
+          "message": "AIS gap remains open. Replay still shows the degraded contact state without inferred movement.",
+          "timestamp": 1776247200000,
+          "read": false,
+          "threatScoreAtTime": 74,
+          "location": [56.82, 24.58],
+          "triage_payload": {
+            "alert_id": "alrt_gap_441",
+            "status": "OPEN",
+            "priority": 74,
+            "deterministic_finding": {
+              "type": "AIS_GAP_DETECTED",
+              "rule_triggered": "AIS_Gap_v2.1",
+              "timestamp": "2026-04-15T10:00:00Z"
+            },
+            "intel_brief": "NORDIC_STAR remains in a degraded state because no new validated AIS observations were ingested before this replay cutoff [art_gap_monitor_1].",
+            "evidence_tree": {
+              "art_gap_monitor_1": {
+                "artifact_id": "art_gap_monitor_1",
+                "type": "rule_execution",
+                "label": "AIS gap monitor execution",
+                "source_state": "validated",
+                "details": "Gap remains unresolved at the 11:00Z ingest cutoff.",
+                "derived_from": ["obs_883", "src_status_ais_11"],
+                "observed_at": "2026-04-15T11:00:00Z",
+                "ingested_at": "2026-04-15T11:00:00Z",
+                "coordinates": [56.82, 24.58]
+              },
+              "obs_883": {
+                "artifact_id": "obs_883",
+                "type": "normalized_observation",
+                "label": "Last validated AIS observation for NORDIC_STAR",
+                "source_state": "validated",
+                "sensor": "Spire_AIS",
+                "raw_payload_hash": "a8f9c2b3",
+                "raw_payload_hex": "7e 21 90 28 00 00 24 58 56 82 05 00 01",
+                "observed_at": "2026-04-15T09:57:12Z",
+                "ingested_at": "2026-04-15T09:57:14Z",
+                "coordinates": [56.82, 24.58]
+              },
+              "src_status_ais_11": {
+                "artifact_id": "src_status_ais_11",
+                "type": "source_status",
+                "label": "AIS continuity monitor state",
+                "source_state": "degraded",
+                "details": "Replay intentionally excludes a late AIS ping observed earlier because its ingested_at is after this cutoff.",
+                "observed_at": "2026-04-15T11:00:00Z",
+                "ingested_at": "2026-04-15T11:00:00Z",
+                "coordinates": [56.82, 24.58]
+              }
+            }
+          }
+        }
+      ],
+      "log": [
+        {
+          "id": "log-1100-1",
+          "level": "critical",
+          "message": "CRITICAL: Suspected rendezvous is now visible because SAR evidence ingested at 11:00Z.",
+          "artifact_ids": ["art_track_v1", "art_track_v2", "art_rule_exec_1"]
+        },
+        {
+          "id": "log-1100-2",
+          "level": "warning",
+          "message": "Replay excludes an observed 10:50Z AIS ping because ingested_at is 12:05Z.",
+          "artifact_ids": ["src_status_ais_11"]
+        }
+      ],
+      "data_gaps": [
+        {
+          "id": "gap-1100-a",
+          "label": "Validated AIS continuity unavailable for NORDIC_STAR.",
+          "source_state": "unavailable",
+          "vessel_mmsi": "219028000",
+          "coordinates": [56.82, 24.58]
+        },
+        {
+          "id": "gap-1100-b",
+          "label": "Delayed AIS ping observed at 10:50Z remains hidden because ingested_at is 12:05Z.",
+          "source_state": "unavailable",
+          "vessel_mmsi": "219028000",
+          "coordinates": [56.72, 24.49]
+        }
+      ]
+    },
+    {
+      "t": 240,
+      "timestamp": "2026-04-15T12:00:00Z",
+      "ingested_cutoff": "2026-04-15T12:00:00Z",
+      "vessels": [
+        {
+          "mmsi": "219028000",
+          "name": "NORDIC_STAR",
+          "vesselType": "tanker",
+          "flag": "DK",
+          "longitude": 56.48,
+          "latitude": 24.31,
+          "course": 205,
+          "heading": 204,
+          "speed": 1.1,
+          "destination": "OPEN OCEAN",
+          "aisStatus": "active",
+          "source_state": "validated",
+          "anomalyScore": 93,
+          "threatScore": 96
+        },
+        {
+          "mmsi": "000000000",
+          "name": "DARK_TARGET",
+          "vesselType": "other",
+          "flag": "UN",
+          "longitude": 56.485,
+          "latitude": 24.309,
+          "course": 208,
+          "heading": 206,
+          "speed": 0.9,
+          "destination": "UNKNOWN",
+          "aisStatus": "dark",
+          "source_state": "degraded",
+          "anomalyScore": 95,
+          "threatScore": 97
+        }
+      ],
+      "active_alerts": [
+        {
+          "id": "alrt_99823",
+          "alert_id": "alrt_99823",
+          "vesselMmsi": "219028000",
+          "vesselName": "NORDIC_STAR",
+          "category": "ANOMALY",
+          "severity": "CRITICAL",
+          "message": "Deterministic STS alert remains open. Late telemetry after 12:00Z is still excluded from replay.",
+          "timestamp": 1776250800000,
+          "read": false,
+          "threatScoreAtTime": 97,
+          "location": [56.4825, 24.3095],
+          "triage_payload": {
+            "alert_id": "alrt_99823",
+            "status": "OPEN",
+            "priority": 95,
+            "deterministic_finding": {
+              "type": "STS_TRANSFER_SUSPECTED",
+              "rule_triggered": "STS_Rendezvous_v2.1",
+              "timestamp": "2026-04-15T11:00:00Z"
+            },
+            "intel_brief": "A suspected STS transfer remained open for NORDIC_STAR [art_track_v1] and the SAR-only dark target [art_track_v2]. Replay at 12:00Z still excludes any late-arriving telemetry with ingested_at after the selected cutoff [src_status_replay_1200].",
+            "evidence_tree": {
+              "art_track_v1": {
+                "artifact_id": "art_track_v1",
+                "type": "fused_track",
+                "label": "Fused track for NORDIC_STAR",
+                "source_state": "validated",
+                "vessel_name": "NORDIC_STAR",
+                "details": "Validated track snapshot visible at the 12:00Z replay cutoff.",
+                "derived_from": ["obs_883", "obs_901"],
+                "observed_at": "2026-04-15T11:58:31Z",
+                "ingested_at": "2026-04-15T11:58:35Z",
+                "coordinates": [56.48, 24.31],
+                "track": [
+                  [56.82, 24.58],
+                  [56.6, 24.4],
+                  [56.48, 24.31]
+                ]
+              },
+              "art_track_v2": {
+                "artifact_id": "art_track_v2",
+                "type": "fused_track",
+                "label": "SAR-derived track for dark target",
+                "source_state": "validated",
+                "vessel_name": "DARK_TARGET",
+                "details": "Dark target remains sourced by SAR and close-proximity geometry.",
+                "derived_from": ["obs_sar_221", "obs_sar_222"],
+                "observed_at": "2026-04-15T11:59:00Z",
+                "ingested_at": "2026-04-15T12:00:00Z",
+                "coordinates": [56.485, 24.309],
+                "track": [
+                  [56.61, 24.401],
+                  [56.55, 24.35],
+                  [56.485, 24.309]
+                ]
+              },
+              "art_rule_exec_1": {
+                "artifact_id": "art_rule_exec_1",
+                "type": "rule_execution",
+                "label": "STS rendezvous execution record",
+                "source_state": "validated",
+                "details": "Close-proximity rule remains satisfied at the selected replay cutoff.",
+                "derived_from": ["art_track_v1", "art_track_v2"],
+                "observed_at": "2026-04-15T12:00:00Z",
+                "ingested_at": "2026-04-15T12:00:00Z",
+                "coordinates": [56.4825, 24.3095]
+              },
+              "obs_901": {
+                "artifact_id": "obs_901",
+                "type": "normalized_observation",
+                "label": "Validated AIS return for NORDIC_STAR",
+                "source_state": "validated",
+                "sensor": "Spire_AIS",
+                "raw_payload_hash": "bc00ff12",
+                "raw_payload_hex": "7e 21 90 28 00 00 24 31 56 48 01 10 01",
+                "observed_at": "2026-04-15T11:58:31Z",
+                "ingested_at": "2026-04-15T11:58:35Z",
+                "coordinates": [56.48, 24.31]
+              },
+              "obs_sar_222": {
+                "artifact_id": "obs_sar_222",
+                "type": "normalized_observation",
+                "label": "Updated SAR contact for dark target",
+                "source_state": "validated",
+                "sensor": "ICEYE_SAR",
+                "raw_payload_hash": "12aa77ce",
+                "raw_payload_hex": "53 41 52 5f 46 52 41 4d 45 3a 5b 56 32 3d 35 36 2e 34 38 35 2c 32 34 2e 33 30 39 5d",
+                "observed_at": "2026-04-15T11:59:00Z",
+                "ingested_at": "2026-04-15T12:00:00Z",
+                "coordinates": [56.485, 24.309]
+              },
+              "src_status_replay_1200": {
+                "artifact_id": "src_status_replay_1200",
+                "type": "source_status",
+                "label": "Replay boundary state",
+                "source_state": "degraded",
+                "details": "A delayed AIS ping observed at 10:50Z is intentionally excluded because its ingested_at is 12:05Z.",
+                "observed_at": "2026-04-15T12:00:00Z",
+                "ingested_at": "2026-04-15T12:00:00Z",
+                "coordinates": [56.72, 24.49]
+              }
+            }
+          }
+        }
+      ],
+      "log": [
+        {
+          "id": "log-1200-1",
+          "level": "critical",
+          "message": "Critical STS alert remains active. Replay preserves only data ingested by 12:00Z.",
+          "artifact_ids": ["art_track_v1", "art_track_v2", "art_rule_exec_1"]
+        },
+        {
+          "id": "log-1200-2",
+          "level": "warning",
+          "message": "Delayed 10:50Z AIS ping is still absent because ingested_at is 12:05Z.",
+          "artifact_ids": ["src_status_replay_1200"]
+        }
+      ],
+      "data_gaps": [
+        {
+          "id": "gap-1200-a",
+          "label": "Delayed AIS ping remains unavailable to the 12:00Z replay state.",
+          "source_state": "unavailable",
+          "vessel_mmsi": "219028000",
+          "coordinates": [56.72, 24.49]
+        }
+      ]
+    }
+  ]
+}

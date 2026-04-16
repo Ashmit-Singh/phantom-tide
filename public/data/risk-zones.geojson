@@ -1,0 +1,100 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gulf-of-guinea",
+        "name": "Gulf of Guinea"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.5, -1.0],
+            [11.5, -1.0],
+            [11.5, 8.5],
+            [-6.5, 8.5],
+            [-6.5, -1.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "caribbean",
+        "name": "Caribbean"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-88.5, 8.5],
+            [-58.0, 8.5],
+            [-58.0, 27.5],
+            [-88.5, 27.5],
+            [-88.5, 8.5]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "strait-of-malacca",
+        "name": "Strait of Malacca"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [95.5, 0.5],
+            [105.5, 0.5],
+            [105.5, 7.5],
+            [95.5, 7.5],
+            [95.5, 0.5]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "persian-gulf",
+        "name": "Persian Gulf"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [46.0, 22.0],
+            [58.5, 22.0],
+            [58.5, 31.0],
+            [46.0, 31.0],
+            [46.0, 22.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "east-med",
+        "name": "East Med"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [15.0, 28.0],
+            [38.0, 28.0],
+            [38.0, 38.5],
+            [15.0, 38.5],
+            [15.0, 28.0]
+          ]
+        ]
+      }
+    }
+  ]
+}
